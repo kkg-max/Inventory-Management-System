@@ -20,11 +20,44 @@ function EditProduct({ product, onClose, onProductUpdated }) {
         }));
     };
 
+
     const handleSubmit = async (e) => {
         e.preventDefault();
 
-        // PUT API integration will be added in the next step.
+        try {
+            const response = await fetch(
+                `http://localhost:5000/api/products/updateProductComplete/${product.productId}`,
+                {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        name: formData.name.trim(),
+                        price: Number(formData.price),
+                        quantity: Number(formData.quantity),
+                        category: formData.category.trim(),
+                        description: formData.description.trim()
+                    })
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.message || "Failed to update product");
+            }
+
+            alert(result.message);
+
+            onProductUpdated?.();
+            onClose();
+
+        } catch (error) {
+            alert(error.message);
+        }
     };
+
 
     return (
         <div className="modal-overlay">
