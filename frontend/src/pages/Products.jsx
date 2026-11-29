@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react";
 import "./Products.css";
 import AddProduct from "../components/AddProduct";
+import EditProduct from "../components/EditProduct";
 
 function Products() {
     const [products, setProducts] = useState([]);
@@ -9,6 +10,7 @@ function Products() {
     const [error, setError] = useState("");
     const [searchTerm, setSearchTerm] = useState("");
     const [showAddProduct, setShowAddProduct] = useState(false);
+    const [selectedProduct, setSelectedProduct] = useState(null);
 
 
     const fetchProducts = async () => {
@@ -152,6 +154,7 @@ function Products() {
                                     <td>
                                         <button
                                             className="edit-product-btn"
+                                            onClick={() => setSelectedProduct(product)}
                                         >
                                             Edit
                                         </button>
@@ -173,6 +176,13 @@ function Products() {
                 <AddProduct
                     onClose={() => setShowAddProduct(false)}
                     onProductAdded={fetchProducts}
+                />
+            )}
+            {selectedProduct && (
+                <EditProduct
+                    product={selectedProduct}
+                    onClose={() => setSelectedProduct(null)}
+                    onProductUpdated={fetchProducts}
                 />
             )}
         </div>

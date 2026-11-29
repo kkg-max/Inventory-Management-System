@@ -106,3 +106,46 @@
         flex-direction: column;
     }
 }
+
+.recent-products-table {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+.recent-products-table table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.recent-products-table th,
+.recent-products-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #e5e7eb;
+    white-space: nowrap;
+}
+
+.recent-products-table th {
+    background-color: #f8fafc;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.recent-products-table td {
+    color: #334155;
+    font-size: 14px;
+}
+
+.recent-products-table tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+.dashboard-error {
+    color: #dc2626;
+    background-color: #fee2e2;
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+}

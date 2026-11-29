@@ -1,26 +1,77 @@
 
+import { useEffect, useState } from "react";
 import "./Dashboard.css";
 
 function Dashboard() {
+    const [products, setProducts] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
+
+    useEffect(() => {
+        const fetchProducts = async () => {
+            try {
+                const response = await fetch(
+                    "http://localhost:5000/api/products/allProducts"
+                );
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(result.message || "Failed to fetch products");
+                }
+
+                setProducts(result.data);
+            } catch (error) {
+                setError(error.message);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchProducts();
+    }, []);
+
+    const totalProducts = products.length;
+
+    const totalQuantity = products.reduce(
+        (total, product) => total + product.quantity,
+        0
+    );
+
+    const lowStock = products.filter(
+        (product) => product.quantity < 5
+    ).length;
+
+    const totalCategories = new Set(
+        products.map((product) => product.category)
+    ).size;
+
+    const recentProducts = [...products]
+        .sort(
+            (a, b) =>
+                new Date(b.createdAt) - new Date(a.createdAt)
+        )
+        .slice(0, 5);
+
     const statistics = [
         {
             title: "Total Products",
-            value: "—",
+            value: loading ? "..." : totalProducts,
             description: "Products registered"
         },
         {
             title: "Total Quantity",
-            value: "—",
+            value: loading ? "..." : totalQuantity,
             description: "Units in inventory"
         },
         {
             title: "Low Stock",
-            value: "—",
+            value: loading ? "..." : lowStock,
             description: "Products needing attention"
         },
         {
             title: "Categories",
-            value: "—",
+            value: loading ? "..." : totalCategories,
             description: "Product categories"
         }
     ];
@@ -38,6 +89,12 @@ function Dashboard() {
                 </button>
             </div>
 
+            {error && (
+                <p className="dashboard-error">
+                    {error}
+                </p>
+            )}
+
             <div className="stats-grid">
                 {statistics.map((item, index) => (
                     <div className="stat-card" key={index}>
@@ -52,7 +109,38 @@ function Dashboard() {
 
             <div className="dashboard-placeholder">
                 <h3>Recent Products</h3>
-                <p>Your recently added products will appear here.</p>
+
+                {loading ? (
+                    <p>Loading products...</p>
+                ) : recentProducts.length === 0 ? (
+                    <p>No products available.</p>
+                ) : (
+                    <div className="recent-products-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Product ID</th>
+                                    <th>Name</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Quantity</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {recentProducts.map((product) => (
+                                    <tr key={product._id}>
+                                        <td>{product.productId}</td>
+                                        <td>{product.name}</td>
+                                        <td>{product.category}</td>
+                                        <td>₹{product.price}</td>
+                                        <td>{product.quantity}</td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                )}
             </div>
         </div>
     );
