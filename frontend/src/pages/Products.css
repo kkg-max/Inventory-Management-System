@@ -119,3 +119,22 @@
     background-color: #2563eb;
     color: #ffffff;
 }
+
+.low-stock,
+.in-stock {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.low-stock {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+.in-stock {
+    background-color: #dcfce7;
+    color: #16a34a;
+}
