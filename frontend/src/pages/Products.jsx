@@ -118,6 +118,7 @@ function Products() {
                             <th>Category</th>
                             <th>Price</th>
                             <th>Quantity</th>
+                            <th>Stock Status</th>
                             <th>Actions</th>
                         </tr>
                     </thead>
@@ -125,7 +126,7 @@ function Products() {
                     <tbody>
                         {loading ? (
                             <tr>
-                                <td colSpan="6" className="empty-products">
+                                <td colSpan="7" className="empty-products">
                                     Loading products...
                                 </td>
                             </tr>
@@ -150,7 +151,11 @@ function Products() {
                                     <td>{product.name}</td>
                                     <td>{product.category}</td>
                                     <td>₹{product.price}</td>
-                                    <td>{product.quantity}</td>
+                                    <td>
+                                        <span className={product.quantity < 5 ? "low-stock" : "in-stock"}>
+                                            {product.quantity < 5 ? "Low Stock" : "In Stock"}
+                                        </span>
+                                    </td>
                                     <td>
                                         <button
                                             className="edit-product-btn"
