@@ -74,12 +74,12 @@ function Products() {
 
 
     const filteredProducts = products.filter((product) => {
-        const searchValue = searchTerm.toLowerCase();
+        const searchValue = searchTerm.trim().toLowerCase();
 
         return (
-            product.productId.toLowerCase().includes(searchValue) ||
-            product.name.toLowerCase().includes(searchValue) ||
-            product.category.toLowerCase().includes(searchValue)
+            product.productId?.toLowerCase().includes(searchValue) ||
+            product.name?.toLowerCase().includes(searchValue) ||
+            product.category?.toLowerCase().includes(searchValue)
         );
     });
 
