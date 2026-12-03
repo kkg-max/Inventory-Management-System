@@ -157,3 +157,10 @@
     background-color: #dcfce7;
     color: #16a34a;
 }
+
+.product-count {
+    margin-top: 6px;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 500;
+}
