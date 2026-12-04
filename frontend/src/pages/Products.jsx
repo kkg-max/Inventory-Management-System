@@ -110,6 +110,15 @@ function Products() {
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                 />
+
+                {searchTerm && (
+                    <button
+                        className="clear-search-btn"
+                        onClick={() => setSearchTerm("")}
+                    >
+                        ×
+                    </button>
+                )}
             </div>
 
             <div className="products-table-container">
