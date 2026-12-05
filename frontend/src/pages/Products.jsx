@@ -109,6 +109,11 @@ function Products() {
                     className="product-search"
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
+                    onKeyDown={(e) => {
+                        if (e.key === "Escape") {
+                            setSearchTerm("");
+                        }
+                    }}
                 />
 
                 {searchTerm && (
