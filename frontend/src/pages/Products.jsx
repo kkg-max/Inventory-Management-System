@@ -167,7 +167,12 @@ function Products() {
                                     <td>{product.productId}</td>
                                     <td>{product.name}</td>
                                     <td>{product.category}</td>
-                                    <td>₹{product.price}</td>
+                                    <td>
+                                        ₹{Number(product.price).toLocaleString("en-IN", {
+                                            minimumFractionDigits: 2,
+                                            maximumFractionDigits: 2
+                                        })}
+                                    </td>
                                     <td>
                                         <span className={product.quantity < 5 ? "low-stock" : "in-stock"}>
                                             {product.quantity < 5 ? "Low Stock" : "In Stock"}
