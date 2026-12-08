@@ -105,7 +105,7 @@ function Products() {
             <div className="products-toolbar">
                 <input
                     type="text"
-                    placeholder="Search by ID, name or category..."
+                    placeholder="Search products..."
                     className="product-search"
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
