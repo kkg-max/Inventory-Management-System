@@ -98,7 +98,7 @@ function Products() {
                     className="add-product-btn"
                     onClick={() => setShowAddProduct(true)}
                 >
-                    + Add Product
+                    + New Product
                 </button>
             </div>
 
