@@ -88,7 +88,7 @@ function Products() {
             <div className="products-heading">
                 <div>
                     <h2>Products</h2>
-                    <p>Manage and track all your products.</p>
+                    <p>Manage, track and update your inventory.</p>
                     <p className="product-count">
                         Showing {filteredProducts.length} of {products.length} products
                     </p>
