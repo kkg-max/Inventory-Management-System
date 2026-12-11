@@ -81,7 +81,7 @@ function Dashboard() {
             <div className="dashboard-heading">
                 <div>
                     <h2>Overview</h2>
-                    <p>Here's an overview of your inventory.</p>
+                    <p>Monitor your products and inventory performance.</p>
                 </div>
 
                 <button className="add-product-btn">
