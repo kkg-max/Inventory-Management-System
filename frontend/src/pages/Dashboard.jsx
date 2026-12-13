@@ -113,7 +113,7 @@ function Dashboard() {
                 {loading ? (
                     <p>Loading products...</p>
                 ) : recentProducts.length === 0 ? (
-                    <p>No products available.</p>
+                    <p>Your inventory is empty. Add your first product!</p>
                 ) : (
                     <div className="recent-products-table">
                         <table>
