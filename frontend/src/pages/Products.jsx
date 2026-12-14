@@ -38,7 +38,7 @@ function Products() {
 
     const handleDeleteProduct = async (productId) => {
         const confirmDelete = window.confirm(
-            "Are you sure you want to delete this product?"
+            "Are you sure you want to delete this product? This action cannot be undone."
         );
 
         if (!confirmDelete) {
