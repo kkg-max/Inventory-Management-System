@@ -144,7 +144,7 @@ function Products() {
                         {loading ? (
                             <tr>
                                 <td colSpan="7" className="empty-products">
-                                    Loading products...
+                                    Loading your inventory...
                                 </td>
                             </tr>
                         ) : error ? (
