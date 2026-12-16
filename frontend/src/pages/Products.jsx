@@ -157,7 +157,7 @@ function Products() {
                             <tr>
                                 <td colSpan="6" className="empty-products">
                                     {products.length === 0
-                                        ? "No products found."
+                                        ? "No products available. Add your first product!"
                                         : `No products found for "${searchTerm.trim()}".`}
                                 </td>
                             </tr>
