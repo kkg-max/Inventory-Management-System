@@ -155,7 +155,7 @@ function Products() {
                             </tr>
                         ) : filteredProducts.length === 0 ? (
                             <tr>
-                                <td colSpan="6" className="empty-products">
+                                <td colSpan="7" className="empty-products">
                                     {products.length === 0
                                         ? "No products available. Add your first product!"
                                         : `No products found for "${searchTerm.trim()}".`}
