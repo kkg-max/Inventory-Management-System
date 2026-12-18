@@ -173,11 +173,7 @@ function Products() {
                                             maximumFractionDigits: 2
                                         })}
                                     </td>
-                                    <td>
-                                        <span className={product.quantity < 5 ? "low-stock" : "in-stock"}>
-                                            {product.quantity < 5 ? "Low Stock" : "In Stock"}
-                                        </span>
-                                    </td>
+                                    <td>{product.quantity}</td>
                                     <td>
                                         <button
                                             className="edit-product-btn"
