@@ -24,6 +24,11 @@ function EditProduct({ product, onClose, onProductUpdated }) {
     const handleSubmit = async (e) => {
         e.preventDefault();
 
+        if (Number(formData.price) <= 0 || Number(formData.quantity) < 0) {
+            alert("Price must be greater than 0 and quantity cannot be negative.");
+            return;
+        }
+
         try {
             const response = await fetch(
                 `http://localhost:5000/api/products/updateProductComplete/${product.productId}`,
