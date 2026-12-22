@@ -1,11 +1,16 @@
 
 import "./Navbar.css";
+import { useLocation } from "react-router-dom";
 
 function Navbar() {
+    const location = useLocation();
+    const pageTitle = location.pathname === "/products"
+        ? "Products"
+        : "Dashboard";
     return (
         <header className="navbar">
             <div className="navbar-title">
-                <h2>Dashboard</h2>
+                <h2>{pageTitle}</h2>
                 <p>Welcome back! Here's what's happening with your inventory.</p>
             </div>
 

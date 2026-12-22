@@ -1,0 +1,23 @@
+.edit-product-modal {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 550px;
+    padding: 28px;
+    border-radius: 12px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.edit-product-id {
+    margin-top: 8px;
+    font-size: 12px;
+    color: #8490a3;
+    font-weight: 500;
+}
+
+@media (max-width: 500px) {
+    .edit-product-modal {
+        padding: 20px;
+    }
+}

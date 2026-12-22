@@ -1,4 +1,5 @@
 
+import AddProduct from "../components/AddProduct";
 import { useEffect, useState } from "react";
 import "./Dashboard.css";
 
@@ -6,28 +7,32 @@ function Dashboard() {
     const [products, setProducts] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+    const [showAddProduct, setShowAddProduct] = useState(false);
+
+    const fetchProducts = async () => {
+        try {
+            setLoading(true);
+            setError("");
+
+            const response = await fetch(
+                "http://localhost:5000/api/products/allProducts"
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.message || "Failed to fetch products");
+            }
+
+            setProducts(result.data);
+        } catch (error) {
+            setError(error.message);
+        } finally {
+            setLoading(false);
+        }
+    };
 
     useEffect(() => {
-        const fetchProducts = async () => {
-            try {
-                const response = await fetch(
-                    "http://localhost:5000/api/products/allProducts"
-                );
-
-                const result = await response.json();
-
-                if (!response.ok) {
-                    throw new Error(result.message || "Failed to fetch products");
-                }
-
-                setProducts(result.data);
-            } catch (error) {
-                setError(error.message);
-            } finally {
-                setLoading(false);
-            }
-        };
-
         fetchProducts();
     }, []);
 
@@ -84,7 +89,10 @@ function Dashboard() {
                     <p>Monitor your products and inventory performance.</p>
                 </div>
 
-                <button className="add-product-btn">
+                <button
+                    className="add-product-btn"
+                    onClick={() => setShowAddProduct(true)}
+                >
                     + Add Product
                 </button>
             </div>
@@ -124,6 +132,7 @@ function Dashboard() {
                                     <th>Category</th>
                                     <th>Price</th>
                                     <th>Quantity</th>
+                                    <th>Stock Status</th>
                                 </tr>
                             </thead>
 
@@ -134,6 +143,7 @@ function Dashboard() {
                                         <td>{product.name}</td>
                                         <td>{product.category}</td>
                                         <td>₹{product.price}</td>
+                                        <td>{product.quantity}</td>
                                         <td>
                                             <span className={product.quantity < 5 ? "low-stock" : "in-stock"}>
                                                 {product.quantity < 5 ? "Low Stock" : "In Stock"}
@@ -146,6 +156,15 @@ function Dashboard() {
                     </div>
                 )}
             </div>
+            {showAddProduct && (
+                <AddProduct
+                    onClose={() => setShowAddProduct(false)}
+                    onProductAdded={() => {
+                        setShowAddProduct(false);
+                        fetchProducts();
+                    }}
+                />
+            )}
         </div>
     );
 }

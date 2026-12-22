@@ -149,7 +149,7 @@ function Products() {
                             </tr>
                         ) : error ? (
                             <tr>
-                                <td colSpan="6" className="empty-products">
+                                <td colSpan="7" className="empty-products">
                                     {error}
                                 </td>
                             </tr>
@@ -174,6 +174,13 @@ function Products() {
                                         })}
                                     </td>
                                     <td>{product.quantity}</td>
+
+                                    <td>
+                                        <span className={product.quantity < 5 ? "low-stock" : "in-stock"}>
+                                            {product.quantity < 5 ? "Low Stock" : "In Stock"}
+                                        </span>
+                                    </td>
+
                                     <td>
                                         <button
                                             className="edit-product-btn"
