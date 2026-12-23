@@ -75,6 +75,13 @@ function Dashboard() {
             description: "Products needing attention"
         },
         {
+            title: "Out of Stock",
+            value: loading ? "..." : products.filter(
+                (product) => product.quantity === 0
+            ).length,
+            description: "Products with zero quantity"
+        },
+        {
             title: "Categories",
             value: loading ? "..." : totalCategories,
             description: "Product categories"
@@ -145,8 +152,18 @@ function Dashboard() {
                                         <td>₹{product.price}</td>
                                         <td>{product.quantity}</td>
                                         <td>
-                                            <span className={product.quantity < 5 ? "low-stock" : "in-stock"}>
-                                                {product.quantity < 5 ? "Low Stock" : "In Stock"}
+                                            <span className={
+                                                product.quantity === 0
+                                                    ? "out-of-stock"
+                                                    : product.quantity < 5
+                                                        ? "low-stock"
+                                                        : "in-stock"
+                                            }>
+                                                {product.quantity === 0
+                                                    ? "Out of Stock"
+                                                    : product.quantity < 5
+                                                        ? "Low Stock"
+                                                        : "In Stock"}
                                             </span>
                                         </td>
                                     </tr>
