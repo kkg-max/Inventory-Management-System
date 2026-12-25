@@ -4,9 +4,11 @@ import { useEffect, useState } from "react";
 import "./Dashboard.css";
 
 function Dashboard() {
+    const LOW_STOCK_LIMIT = 5;
     const [products, setProducts] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+    const [lastRefreshed, setLastRefreshed] = useState(null);
     const [showAddProduct, setShowAddProduct] = useState(false);
 
     const fetchProducts = async () => {
@@ -25,6 +27,7 @@ function Dashboard() {
             }
 
             setProducts(result.data);
+            setLastRefreshed(new Date());
         } catch (error) {
             setError(error.message);
         } finally {
@@ -44,7 +47,11 @@ function Dashboard() {
     );
 
     const lowStock = products.filter(
-        (product) => product.quantity < 5
+        (product) => product.quantity > 0 && product.quantity < LOW_STOCK_LIMIT
+    ).length;
+
+    const outOfStock = products.filter(
+        (product) => product.quantity === 0
     ).length;
 
     const totalCategories = new Set(
@@ -76,9 +83,7 @@ function Dashboard() {
         },
         {
             title: "Out of Stock",
-            value: loading ? "..." : products.filter(
-                (product) => product.quantity === 0
-            ).length,
+            value: loading ? "..." : outOfStock,
             description: "Products with zero quantity"
         },
         {
@@ -94,14 +99,35 @@ function Dashboard() {
                 <div>
                     <h2>Overview</h2>
                     <p>Monitor your products and inventory performance.</p>
+                    {lastRefreshed && (
+                        <p className="last-refreshed">
+                            Last refreshed: {lastRefreshed.toLocaleString("en-IN")}
+                        </p>
+                    )}
                 </div>
 
-                <button
-                    className="add-product-btn"
-                    onClick={() => setShowAddProduct(true)}
-                >
-                    + Add Product
-                </button>
+                <div className="dashboard-actions">
+                    <button
+                        className="refresh-btn"
+                        onClick={fetchProducts}
+                        disabled={loading}
+                    >
+                        {loading ? (
+                            <span className="refreshing-icon">↻</span>
+                        ) : (
+                            "↻"
+                        )}
+                        {loading ? " Refreshing..." : " Refresh"}
+                    </button>
+
+                    <button
+                        className="add-product-btn"
+                        onClick={() => setShowAddProduct(true)}
+                        disabled={loading}
+                    >
+                        + Add Product
+                    </button>
+                </div>
             </div>
 
             {error && (
@@ -112,7 +138,15 @@ function Dashboard() {
 
             <div className="stats-grid">
                 {statistics.map((item, index) => (
-                    <div className="stat-card" key={index}>
+                    <div
+                        className={`stat-card ${item.title === "Low Stock"
+                            ? "low-stock-card"
+                            : item.title === "Out of Stock"
+                                ? "out-of-stock-card"
+                                : ""
+                            }`}
+                        key={index}
+                    >
                         <p className="stat-title">{item.title}</p>
                         <h2 className="stat-value">{item.value}</h2>
                         <p className="stat-description">
@@ -155,13 +189,13 @@ function Dashboard() {
                                             <span className={
                                                 product.quantity === 0
                                                     ? "out-of-stock"
-                                                    : product.quantity < 5
+                                                    : product.quantity < LOW_STOCK_LIMIT
                                                         ? "low-stock"
                                                         : "in-stock"
                                             }>
                                                 {product.quantity === 0
                                                     ? "Out of Stock"
-                                                    : product.quantity < 5
+                                                    : product.quantity < LOW_STOCK_LIMIT
                                                         ? "Low Stock"
                                                         : "In Stock"}
                                             </span>
