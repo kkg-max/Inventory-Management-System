@@ -54,6 +54,10 @@ function Dashboard() {
         (product) => product.quantity === 0
     ).length;
 
+    const inventoryAlerts = products
+        .filter((product) => product.quantity < LOW_STOCK_LIMIT)
+        .sort((a, b) => a.quantity - b.quantity);
+
     const totalCategories = new Set(
         products.map((product) => product.category)
     ).size;
@@ -205,6 +209,30 @@ function Dashboard() {
                             </tbody>
                         </table>
                     </div>
+                )}
+            </div>
+            <div className="dashboard-placeholder">
+                <h3>
+                    ⚠️ Inventory Alerts ({loading ? "..." : inventoryAlerts.length})
+                </h3>
+
+                {loading ? (
+                    <p>Loading alerts...</p>
+                ) : inventoryAlerts.length === 0 ? (
+                    <p>No inventory alerts. All products are sufficiently stocked!</p>
+                ) : (
+                    <ul className="inventory-alert-list">
+                        {inventoryAlerts.map((product) => (
+                            <li
+                                key={product._id}
+                                className={product.quantity === 0 ? "alert-out-of-stock" : "alert-low-stock"}
+                            >
+                                {product.productId} - {product.name} ({product.category}) - Quantity: {product.quantity} - {product.quantity === 0
+                                    ? "Out of Stock"
+                                    : "Low Stock"}
+                            </li>
+                        ))}
+                    </ul>
                 )}
             </div>
             {showAddProduct && (

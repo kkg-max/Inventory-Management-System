@@ -224,3 +224,25 @@
     opacity: 0.6;
     cursor: not-allowed;
 }
+
+.inventory-alert-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 15px;
+}
+
+.inventory-alert-list li {
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    background: #f9fafb;
+    border: 1px solid #e8ecf2;
+    border-radius: 8px;
+}
+
+.alert-low-stock {
+    border-left: 4px solid #f59e0b !important;
+}
+
+.alert-out-of-stock {
+    border-left: 4px solid #dc2626 !important;
+}
