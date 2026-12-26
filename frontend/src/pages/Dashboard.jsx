@@ -18,7 +18,7 @@ function Dashboard() {
 
             const response = await fetch(
                 "http://localhost:5000/api/products/allProducts"
-            );
+            );                              
 
             const result = await response.json();
 

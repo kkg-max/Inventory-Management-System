@@ -6,7 +6,9 @@ function Navbar() {
     const location = useLocation();
     const pageTitle = location.pathname === "/products"
         ? "Products"
-        : "Dashboard";
+        : location.pathname === "/inventory"
+            ? "Inventory"
+            : "Dashboard";
     return (
         <header className="navbar">
             <div className="navbar-title">

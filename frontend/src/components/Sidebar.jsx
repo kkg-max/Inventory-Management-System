@@ -34,22 +34,37 @@ function Sidebar() {
                     Products
                 </NavLink>
 
-                <a href="#" className="nav-link">
+                <NavLink
+                    to="/inventory"
+                    className={({ isActive }) =>
+                        `nav-link ${isActive ? "active" : ""}`
+                    }
+                >
                     <span>📊</span>
                     Inventory
-                </a>
+                </NavLink>
 
-                <a href="#" className="nav-link">
+                <NavLink
+                    to="/transactions"
+                    className={({ isActive }) =>
+                        `nav-link ${isActive ? "active" : ""}`
+                    }
+                >
                     <span>↔</span>
                     Transactions
-                </a>
+                </NavLink>
 
                 <p className="nav-heading">GENERAL</p>
 
-                <a href="#" className="nav-link">
+                <NavLink
+                    to="/settings"
+                    className={({ isActive }) =>
+                        `nav-link ${isActive ? "active" : ""}`
+                    }
+                >
                     <span>⚙</span>
                     Settings
-                </a>
+                </NavLink>
             </nav>
 
             <div className="sidebar-footer">
