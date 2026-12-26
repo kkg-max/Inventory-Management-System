@@ -112,3 +112,45 @@
 .inventory-search:focus {
     border-color: #4f46e5;
 }
+
+.inventory-filter {
+    padding: 10px 12px;
+    margin-left: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    background: white;
+    cursor: pointer;
+    outline: none;
+}
+
+.inventory-filter:focus {
+    border-color: #4f46e5;
+}
+
+.inventory-result-count {
+    color: #666;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.inventory-refresh-btn {
+    padding: 9px 16px;
+    margin: 15px 0;
+    background: #4f46e5;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.inventory-refresh-btn:hover {
+    background: #4338ca;
+}
+
+.inventory-refresh-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

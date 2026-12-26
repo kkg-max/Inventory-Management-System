@@ -6,28 +6,33 @@ function Inventory() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
     const [searchTerm, setSearchTerm] = useState("");
+    const [stockFilter, setStockFilter] = useState("all");
+    const [sortOrder, setSortOrder] = useState("default");
+
+    const fetchProducts = async () => {
+        try {
+            setLoading(true);
+            setError("");
+
+            const response = await fetch(
+                "http://localhost:5000/api/products/allProducts"
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.message || "Failed to fetch products");
+            }
+
+            setProducts(result.data);
+        } catch (err) {
+            setError(err.message);
+        } finally {
+            setLoading(false);
+        }
+    };
 
     useEffect(() => {
-        const fetchProducts = async () => {
-            try {
-                const response = await fetch(
-                    "http://localhost:5000/api/products/allProducts"
-                );
-
-                const result = await response.json();
-
-                if (!response.ok) {
-                    throw new Error(result.message || "Failed to fetch products");
-                }
-
-                setProducts(result.data);
-            } catch (err) {
-                setError(err.message);
-            } finally {
-                setLoading(false);
-            }
-        };
-
         fetchProducts();
     }, []);
 
@@ -46,15 +51,44 @@ function Inventory() {
         (product) => product.quantity === 0
     ).length;
 
-    const filteredProducts = products.filter((product) =>
-        product.productId.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        product.category.toLowerCase().includes(searchTerm.toLowerCase())
-    );
+    const filteredProducts = products.filter((product) => {
+        const matchesSearch =
+            product.productId.toLowerCase().includes(searchTerm.toLowerCase()) ||
+            product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+            product.category.toLowerCase().includes(searchTerm.toLowerCase());
+
+        const matchesStock =
+            stockFilter === "all" ||
+            (stockFilter === "in-stock" && product.quantity >= 5) ||
+            (stockFilter === "low-stock" &&
+                product.quantity > 0 && product.quantity < 5) ||
+            (stockFilter === "out-of-stock" && product.quantity === 0);
+
+        return matchesSearch && matchesStock;
+    });
+
+    const sortedProducts = [...filteredProducts].sort((a, b) => {
+        if (sortOrder === "low-high") {
+            return a.quantity - b.quantity;
+        }
+
+        if (sortOrder === "high-low") {
+            return b.quantity - a.quantity;
+        }
+
+        return 0;
+    });
 
     return (
         <div className="inventory-page">
             <h2>Inventory Management</h2>
+            <button
+                className="inventory-refresh-btn"
+                onClick={fetchProducts}
+                disabled={loading}
+            >
+                {loading ? "Refreshing..." : "Refresh Inventory"}
+            </button>
             <p>Manage and monitor your inventory here.</p>
             {loading && <p>Loading inventory...</p>}
 
@@ -97,12 +131,37 @@ function Inventory() {
                             onChange={(e) => setSearchTerm(e.target.value)}
                         />
 
+                        <select
+                            className="inventory-filter"
+                            value={stockFilter}
+                            onChange={(e) => setStockFilter(e.target.value)}
+                        >
+                            <option value="all">All Products</option>
+                            <option value="in-stock">In Stock</option>
+                            <option value="low-stock">Low Stock</option>
+                            <option value="out-of-stock">Out of Stock</option>
+                        </select>
+
+                        <select
+                            className="inventory-filter"
+                            value={sortOrder}
+                            onChange={(e) => setSortOrder(e.target.value)}
+                        >
+                            <option value="default">Default Order</option>
+                            <option value="low-high">Quantity: Low to High</option>
+                            <option value="high-low">Quantity: High to Low</option>
+                        </select>
+
                         <button
                             onClick={() => setSearchTerm("")}
                             disabled={!searchTerm}
                         >
                             Clear
                         </button>
+
+                        <p className="inventory-result-count">
+                            Showing {filteredProducts.length} of {totalProducts} products
+                        </p>
 
                         <table>
                             <thead>
@@ -117,7 +176,7 @@ function Inventory() {
                             </thead>
 
                             <tbody>
-                                {filteredProducts.map((product) => (
+                                {sortedProducts.map((product) => (
                                     <tr key={product._id}>
                                         <td>{product.productId}</td>
                                         <td>{product.name}</td>
