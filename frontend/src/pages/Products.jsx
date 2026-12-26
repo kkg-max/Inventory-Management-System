@@ -69,7 +69,11 @@ function Products() {
     };
 
     useEffect(() => {
-        fetchProducts();
+        const loadProducts = async () => {
+            await fetchProducts();
+        };
+
+        loadProducts();
     }, []);
 
 

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import "./Inventory.css";
+import { PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer } from "recharts";
 
 function Inventory() {
     const [products, setProducts] = useState([]);
@@ -33,7 +34,11 @@ function Inventory() {
     };
 
     useEffect(() => {
-        fetchProducts();
+        const loadProducts = async () => {
+            await fetchProducts();
+        };
+
+        loadProducts();
     }, []);
 
     const totalProducts = products.length;
@@ -50,6 +55,14 @@ function Inventory() {
     const outOfStock = products.filter(
         (product) => product.quantity === 0
     ).length;
+
+    const stockChartData = [
+        { name: "In Stock", value: totalProducts - lowStock - outOfStock },
+        { name: "Low Stock", value: lowStock },
+        { name: "Out of Stock", value: outOfStock }
+    ];
+
+    const STOCK_COLORS = ["#16a34a", "#d97706", "#dc2626"];
 
     const filteredProducts = products.filter((product) => {
         const matchesSearch =
@@ -118,6 +131,34 @@ function Inventory() {
                             <h2>{outOfStock}</h2>
                         </div>
 
+                    </div>
+
+                    <div className="inventory-chart-section">
+                        <h2>Stock Distribution</h2>
+
+                        <ResponsiveContainer width="100%" height={300}>
+                            <PieChart>
+                                <Pie
+                                    data={stockChartData}
+                                    dataKey="value"
+                                    nameKey="name"
+                                    cx="50%"
+                                    cy="50%"
+                                    outerRadius={100}
+                                    label
+                                >
+                                    {stockChartData.map((entry, index) => (
+                                        <Cell
+                                            key={entry.name}
+                                            fill={STOCK_COLORS[index]}
+                                        />
+                                    ))}
+                                </Pie>
+
+                                <Tooltip />
+                                <Legend />
+                            </PieChart>
+                        </ResponsiveContainer>
                     </div>
 
                     <div className="inventory-table-section">

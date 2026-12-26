@@ -66,12 +66,20 @@
     .inventory-table-section {
         overflow-x: auto;
     }
+
+    .inventory-chart-section {
+        padding: 15px;
+    }
 }
 
 @media (max-width: 480px) {
     .inventory-summary {
         grid-template-columns: 1fr;
     }
+
+    /* .inventory-chart-section {
+        padding: 15px;
+    } */
 }
 
 .stock-out {
@@ -153,4 +161,17 @@
 .inventory-refresh-btn:disabled {
     opacity: 0.6;
     cursor: not-allowed;
+}
+
+.inventory-chart-section {
+    background: white;
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.inventory-chart-section h2 {
+    margin-bottom: 15px;
+    color: #222;
 }
