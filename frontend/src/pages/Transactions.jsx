@@ -1,0 +1,293 @@
+import { useEffect, useState } from "react";
+import "./Transactions.css";
+
+function Transactions() {
+    const [transactions, setTransactions] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
+    const [products, setProducts] = useState([]);
+    const [showForm, setShowForm] = useState(false);
+    const [transactionType, setTransactionType] = useState("Stock In");
+    const [selectedProduct, setSelectedProduct] = useState("");
+    const [quantity, setQuantity] = useState("");
+    const [note, setNote] = useState("");
+    const [submitting, setSubmitting] = useState(false);
+
+    useEffect(() => {
+        const fetchTransactions = async () => {
+            try {
+                setLoading(true);
+                setError("");
+
+                const response = await fetch(
+                    "http://localhost:5000/api/transactions/allTransactions"
+                );
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(
+                        result.message || "Failed to fetch transactions"
+                    );
+                }
+
+                setTransactions(result.data);
+
+            } catch (error) {
+                setError(error.message);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchTransactions();
+    }, []);
+
+    useEffect(() => {
+        const fetchProducts = async () => {
+            try {
+                const response = await fetch(
+                    "http://localhost:5000/api/products/allProducts"
+                );
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(
+                        result.message || "Failed to fetch products"
+                    );
+                }
+
+                setProducts(result.data);
+
+            } catch (error) {
+                setError(error.message);
+            }
+        };
+
+        fetchProducts();
+    }, []);
+
+    const handleSubmit = async (event) => {
+        event.preventDefault();
+
+        if (!selectedProduct || !quantity || Number(quantity) <= 0) {
+            setError("Please select a product and enter a valid quantity.");
+            return;
+        }
+
+        try {
+            setSubmitting(true);
+            setError("");
+
+            const endpoint = transactionType === "Stock In"
+                ? "stock-in"
+                : "stock-out";
+
+            const response = await fetch(
+                `http://localhost:5000/api/transactions/${endpoint}/${selectedProduct}`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        quantity: Number(quantity),
+                        note
+                    })
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.message || "Transaction failed");
+            }
+
+            setQuantity("");
+            setNote("");
+            setSelectedProduct("");
+            setShowForm(false);
+
+            // Refresh transaction history
+            const historyResponse = await fetch(
+                "http://localhost:5000/api/transactions/allTransactions"
+            );
+
+            const historyResult = await historyResponse.json();
+
+            if (!historyResponse.ok) {
+                throw new Error(
+                    historyResult.message || "Failed to refresh transactions"
+                );
+            }
+
+            setTransactions(historyResult.data);
+
+            // Refresh product quantities
+            const productsResponse = await fetch(
+                "http://localhost:5000/api/products/allProducts"
+            );
+
+            const productsResult = await productsResponse.json();
+
+            if (!productsResponse.ok) {
+                throw new Error(
+                    productsResult.message || "Failed to refresh products"
+                );
+            }
+
+            setProducts(productsResult.data);
+
+        } catch (error) {
+            setError(error.message);
+        } finally {
+            setSubmitting(false);
+        }
+    };
+
+    return (
+        <div className="transactions-page">
+            <h2>Transactions</h2>
+            <div className="transaction-actions">
+                <button
+                    onClick={() => {
+                        setTransactionType("Stock In");
+                        setShowForm(true);
+                        setError("");
+                    }}
+                >
+                    + Stock In
+                </button>
+
+                <button
+                    onClick={() => {
+                        setTransactionType("Stock Out");
+                        setShowForm(true);
+                        setError("");
+                    }}
+                >
+                    - Stock Out
+                </button>
+            </div>
+
+            {showForm && (
+                <div className="transaction-form-container">
+                    <h3>{transactionType}</h3>
+
+                    <form onSubmit={handleSubmit}>
+                        <div className="form-group">
+                            <label>Select Product</label>
+
+                            <select
+                                value={selectedProduct}
+                                onChange={(event) =>
+                                    setSelectedProduct(event.target.value)
+                                }
+                                required
+                            >
+                                <option value="">Choose a product</option>
+
+                                {products.map((product) => (
+                                    <option
+                                        key={product._id}
+                                        value={product.productId}
+                                    >
+                                        {product.productId} - {product.name}
+                                        {" (Stock: " + product.quantity + ")"}
+                                    </option>
+                                ))}
+                            </select>
+                        </div>
+
+                        <div className="form-group">
+                            <label>Quantity</label>
+
+                            <input
+                                type="number"
+                                min="1"
+                                step="1"
+                                value={quantity}
+                                onChange={(event) =>
+                                    setQuantity(event.target.value)
+                                }
+                                placeholder="Enter quantity"
+                                required
+                            />
+                        </div>
+
+                        <div className="form-group">
+                            <label>Note (Optional)</label>
+
+                            <textarea
+                                value={note}
+                                onChange={(event) =>
+                                    setNote(event.target.value)
+                                }
+                                placeholder="Enter transaction note"
+                            />
+                        </div>
+
+                        <button type="submit" disabled={submitting}>
+                            {submitting ? "Processing..." : "Submit"}
+                        </button>
+
+                        <button
+                            type="button"
+                            onClick={() => setShowForm(false)}
+                            disabled={submitting}
+                        >
+                            Cancel
+                        </button>
+                    </form>
+                </div>
+            )}
+
+            {loading && <p>Loading transactions...</p>}
+
+            {error && <p className="error-message">{error}</p>}
+
+            {!loading && !error && transactions.length === 0 && (
+                <p>No transactions found.</p>
+            )}
+
+            {!loading && !error && transactions.length > 0 && (
+                <div className="transactions-table-container">
+                    <table className="transactions-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Product ID</th>
+                                <th>Product Name</th>
+                                <th>Type</th>
+                                <th>Quantity</th>
+                                <th>Previous Stock</th>
+                                <th>New Stock</th>
+                                <th>Note</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {transactions.map((transaction) => (
+                                <tr key={transaction._id}>
+                                    <td>
+                                        {new Date(transaction.createdAt).toLocaleString()}
+                                    </td>
+                                    <td>{transaction.productId}</td>
+                                    <td>{transaction.productName}</td>
+                                    <td>{transaction.type}</td>
+                                    <td>{transaction.quantity}</td>
+                                    <td>{transaction.previousQuantity}</td>
+                                    <td>{transaction.newQuantity}</td>
+                                    <td>{transaction.note || "—"}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+            )}
+        </div>
+    );
+}
+
+export default Transactions;

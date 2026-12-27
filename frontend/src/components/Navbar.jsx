@@ -8,7 +8,9 @@ function Navbar() {
         ? "Products"
         : location.pathname === "/inventory"
             ? "Inventory"
-            : "Dashboard";
+            : location.pathname === "/transactions"
+                ? "Transactions"
+                : "Dashboard";
     return (
         <header className="navbar">
             <div className="navbar-title">
