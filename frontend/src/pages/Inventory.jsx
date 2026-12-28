@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import "./Inventory.css";
 import { PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer } from "recharts";
 
+import apiFetch from "../utils/api";
+
 function Inventory() {
     const [products, setProducts] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -15,9 +17,7 @@ function Inventory() {
             setLoading(true);
             setError("");
 
-            const response = await fetch(
-                "http://localhost:5000/api/products/allProducts"
-            );
+            const response = await apiFetch("/products/allProducts");
 
             const result = await response.json();
 

@@ -1,5 +1,6 @@
 const express = require("express");
 const router = express.Router();
+const { verifyToken } = require("../Middlewares/auth.middleware");
 
 const {
     stockIn,
@@ -8,12 +9,12 @@ const {
 } = require("../Controllers/transactions.controller");
 
 // Stock In
-router.post("/stock-in/:productId", stockIn);
+router.post("/stock-in/:productId", verifyToken, stockIn);
 
 // Stock Out
-router.post("/stock-out/:productId", stockOut);
+router.post("/stock-out/:productId", verifyToken, stockOut);
 
 // Get All Transactions
-router.get("/allTransactions", getAllTransactions);
+router.get("/allTransactions", verifyToken, getAllTransactions);
 
 module.exports = router;

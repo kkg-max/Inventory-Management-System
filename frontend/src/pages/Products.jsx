@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import "./Products.css";
 import AddProduct from "../components/AddProduct";
 import EditProduct from "../components/EditProduct";
+import apiFetch from "../utils/api";
 
 function Products() {
     const [products, setProducts] = useState([]);
@@ -18,9 +19,7 @@ function Products() {
             setLoading(true);
             setError("");
 
-            const response = await fetch(
-                "http://localhost:5000/api/products/allProducts"
-            );
+            const response = await apiFetch("/products/allProducts");
 
             const result = await response.json();
 
@@ -46,8 +45,8 @@ function Products() {
         }
 
         try {
-            const response = await fetch(
-                `http://localhost:5000/api/products/deleteProductById/${productId}`,
+            const response = await apiFetch(
+                `/products/deleteProductById/${productId}`,
                 {
                     method: "DELETE"
                 }

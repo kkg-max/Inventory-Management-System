@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import "./Transactions.css";
 
+import apiFetch from "../utils/api";
+
 function Transactions() {
     const [transactions, setTransactions] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -19,9 +21,7 @@ function Transactions() {
                 setLoading(true);
                 setError("");
 
-                const response = await fetch(
-                    "http://localhost:5000/api/transactions/allTransactions"
-                );
+                const response = await apiFetch("/transactions/allTransactions");
 
                 const result = await response.json();
 
@@ -46,9 +46,7 @@ function Transactions() {
     useEffect(() => {
         const fetchProducts = async () => {
             try {
-                const response = await fetch(
-                    "http://localhost:5000/api/products/allProducts"
-                );
+                const response = await apiFetch("/products/allProducts");
 
                 const result = await response.json();
 
@@ -84,8 +82,8 @@ function Transactions() {
                 ? "stock-in"
                 : "stock-out";
 
-            const response = await fetch(
-                `http://localhost:5000/api/transactions/${endpoint}/${selectedProduct}`,
+            const response = await apiFetch(
+                `/transactions/${endpoint}/${selectedProduct}`,
                 {
                     method: "POST",
                     headers: {
@@ -110,9 +108,7 @@ function Transactions() {
             setShowForm(false);
 
             // Refresh transaction history
-            const historyResponse = await fetch(
-                "http://localhost:5000/api/transactions/allTransactions"
-            );
+            const historyResponse = await apiFetch("/transactions/allTransactions");
 
             const historyResult = await historyResponse.json();
 
@@ -125,9 +121,7 @@ function Transactions() {
             setTransactions(historyResult.data);
 
             // Refresh product quantities
-            const productsResponse = await fetch(
-                "http://localhost:5000/api/products/allProducts"
-            );
+            const productsResponse = await apiFetch("/products/allProducts");
 
             const productsResult = await productsResponse.json();
 

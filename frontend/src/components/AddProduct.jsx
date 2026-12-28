@@ -2,6 +2,8 @@
 import { useState } from "react";
 import "./AddProduct.css";
 
+import apiFetch from "../utils/api";
+
 function AddProduct({ onClose, onProductAdded }) {
     const [formData, setFormData] = useState({
         name: "",
@@ -25,8 +27,8 @@ function AddProduct({ onClose, onProductAdded }) {
         e.preventDefault();
 
         try {
-            const response = await fetch(
-                "http://localhost:5000/api/products/post",
+            const response = await apiFetch(
+                "/products/post",
                 {
                     method: "POST",
                     headers: {

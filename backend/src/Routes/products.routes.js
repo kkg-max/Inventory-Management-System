@@ -2,6 +2,10 @@
 
 const express = require("express");
 const router = express.Router();
+const {
+    verifyToken,
+    authorizeRoles
+} = require("../Middlewares/auth.middleware");
 
 const {
     createProduct,
@@ -13,12 +17,18 @@ const {
     deleteProductById
 } = require("../Controllers/products.controller");
 
-router.post("/post", createProduct);
-router.get("/allProducts", getAllProducts);
-router.get("/productbyId/:productId", productById);
-router.put("/updateProductComplete/:productId", updateProductComplete);
-router.patch("/updateSomeInfo/:productId", updateSomeInfo);   
-router.delete("/deleteAll", deleteAllProducts);
-router.delete("/deleteProductById/:productId", deleteProductById);
+// Create Product - Admin and Staff
+router.post("/post", verifyToken, createProduct);
 
+// View Products - Admin and Staff
+router.get("/allProducts", verifyToken, getAllProducts);
+router.get("/productbyId/:productId", verifyToken, productById);
+
+// Update Product - Admin and Staff
+router.put("/updateProductComplete/:productId", verifyToken, updateProductComplete);
+router.patch("/updateSomeInfo/:productId", verifyToken, updateSomeInfo);
+
+// Delete Products - Admin only
+router.delete("/deleteAll", verifyToken, authorizeRoles("Admin"), deleteAllProducts);
+router.delete("/deleteProductById/:productId", verifyToken, authorizeRoles("Admin"), deleteProductById);
 module.exports = router;

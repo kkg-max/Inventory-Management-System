@@ -2,6 +2,8 @@
 import { useState } from "react";
 import "./EditProduct.css";
 
+import apiFetch from "../utils/api";
+
 function EditProduct({ product, onClose, onProductUpdated }) {
     const [formData, setFormData] = useState({
         name: product.name,
@@ -30,8 +32,8 @@ function EditProduct({ product, onClose, onProductUpdated }) {
         }
 
         try {
-            const response = await fetch(
-                `http://localhost:5000/api/products/updateProductComplete/${product.productId}`,
+            const response = await apiFetch(
+                `/products/updateProductComplete/${product.productId}`,
                 {
                     method: "PUT",
                     headers: {

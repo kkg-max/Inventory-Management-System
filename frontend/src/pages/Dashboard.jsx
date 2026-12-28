@@ -3,6 +3,8 @@ import AddProduct from "../components/AddProduct";
 import { useEffect, useState } from "react";
 import "./Dashboard.css";
 
+import apiFetch from "../utils/api";
+
 function Dashboard() {
     const LOW_STOCK_LIMIT = 5;
     const [products, setProducts] = useState([]);
@@ -16,9 +18,7 @@ function Dashboard() {
             setLoading(true);
             setError("");
 
-            const response = await fetch(
-                "http://localhost:5000/api/products/allProducts"
-            );
+            const response = await apiFetch("/products/allProducts");
 
             const result = await response.json();
 
