@@ -9,8 +9,12 @@ import Products from "./pages/Products";
 import Inventory from "./pages/Inventory";
 import Transactions from "./pages/Transactions";
 import Login from "./pages/Login";
+import Users from "./pages/Users";
 
 import ProtectedRoute from "./routes/ProtectedRoute";
+import AdminRoute from "./routes/AdminRoute";
+
+
 
 import "./App.css";
 
@@ -40,6 +44,11 @@ function App() {
                     <Route path="/products" element={<Products />} />
                     <Route path="/inventory" element={<Inventory />} />
                     <Route path="/transactions" element={<Transactions />} />
+                </Route>
+                <Route element={<AdminRoute />}>
+                    <Route element={<AppLayout />}>
+                        <Route path="/users" element={<Users />} />
+                    </Route>
                 </Route>
             </Route>
         </Routes>

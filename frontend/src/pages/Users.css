@@ -1,0 +1,36 @@
+.users-page {
+    padding: 24px;
+}
+
+.users-page h2 {
+    margin-bottom: 8px;
+    color: #1f2937;
+}
+
+.users-page p {
+    color: #6b7280;
+    margin-bottom: 24px;
+}
+
+.users-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.add-user-btn {
+    padding: 10px 18px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.add-user-btn:hover {
+    background-color: #1d4ed8;
+}

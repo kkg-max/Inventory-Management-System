@@ -8,6 +8,7 @@ const {
 
 const {
     getAllUsers,
+    createUser,
     updateUserRole,
     updateUserStatus
 } = require("../Controllers/users.controller");
@@ -18,6 +19,14 @@ router.get(
     verifyToken,
     authorizeRoles("Admin"),
     getAllUsers
+);
+
+// Create user - Admin only
+router.post(
+    "/createUser",
+    verifyToken,
+    authorizeRoles("Admin"),
+    createUser
 );
 
 // Update user role - Admin only

@@ -1,5 +1,6 @@
 const User = require("../Models/users.model");
 const ApiError = require("../Utils/ApiError");
+const bcrypt = require("bcryptjs");
 
 // Get all users
 const getAllUsers = async (req, res, next) => {
@@ -20,7 +21,64 @@ const getAllUsers = async (req, res, next) => {
     }
 };
 
-// Update user role
+// Create a new user
+const createUser = async (req, res, next) => {
+    try {
+        const { name, email, password, role } = req.body;
+
+        if (!name || !email || !password) {
+            throw new ApiError(
+                400,
+                "Name, email and password are required"
+            );
+        }
+
+        const userRole = role || "Staff";
+
+        if (!["Admin", "Staff"].includes(userRole)) {
+            throw new ApiError(400, "Invalid user role");
+        }
+
+        // Only Super Admin can create Admin accounts
+        if (userRole === "Admin" && !req.user.isSuperAdmin) {
+            throw new ApiError(
+                403,
+                "Only Super Admin can create Admin accounts"
+            );
+        }
+
+        const existingUser = await User.findOne({ email });
+
+        if (existingUser) {
+            throw new ApiError(409, "Email already registered");
+        }
+
+        const hashedPassword = await bcrypt.hash(password, 12);
+
+        const user = await User.create({
+            name,
+            email,
+            password: hashedPassword,
+            role: userRole
+        });
+
+        return res.status(201).json({
+            success: true,
+            message: "User created successfully",
+            data: {
+                id: user._id,
+                name: user.name,
+                email: user.email,
+                role: user.role,
+                isActive: user.isActive
+            }
+        });
+
+    } catch (error) {
+        next(error);
+    }
+};
+
 // Update user role
 const updateUserRole = async (req, res, next) => {
     try {
@@ -130,6 +188,7 @@ const updateUserStatus = async (req, res, next) => {
 
 module.exports = {
     getAllUsers,
+    createUser,
     updateUserRole,
     updateUserStatus
 };

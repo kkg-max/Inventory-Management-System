@@ -37,7 +37,7 @@ function Login() {
                 throw new Error(result.message || "Login failed");
             }
 
-            login(result.data.token);
+            login(result.data.token, result.data.user);
             navigate("/");
 
         } catch (error) {

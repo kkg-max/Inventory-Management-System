@@ -1,8 +1,11 @@
 
 import { NavLink } from "react-router-dom";
 import "./Sidebar.css";
+import { useAuth } from "../context/AuthContext";
 
 function Sidebar() {
+    const { user } = useAuth();
+
     return (
         <aside className="sidebar">
             <div className="sidebar-logo">
@@ -54,6 +57,18 @@ function Sidebar() {
                     Transactions
                 </NavLink>
 
+                {user?.role === "Admin" && (
+                    <NavLink
+                        to="/users"
+                        className={({ isActive }) =>
+                            `nav-link ${isActive ? "active" : ""}`
+                        }
+                    >
+                        <span>👥</span>
+                        Users
+                    </NavLink>
+                )}
+
                 <p className="nav-heading">GENERAL</p>
 
                 <NavLink
@@ -68,10 +83,12 @@ function Sidebar() {
             </nav>
 
             <div className="sidebar-footer">
-                <div className="user-avatar">K</div>
+                <div className="user-avatar">
+                    {user?.name?.charAt(0).toUpperCase() || "U"}
+                </div>
                 <div>
-                    <h4>Admin User</h4>
-                    <p>Administrator</p>
+                    <h4>{user?.name || "User"}</h4>
+                    <p>{user?.role || "Staff"}</p>
                 </div>
             </div>
         </aside>
