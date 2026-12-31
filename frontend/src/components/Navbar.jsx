@@ -1,9 +1,17 @@
 
 import "./Navbar.css";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 function Navbar() {
     const location = useLocation();
+    const navigate = useNavigate();
+    const { logout } = useAuth();
+
+    const handleLogout = () => {
+        logout();
+        navigate("/login");
+    };
     const pageTitle = location.pathname === "/products"
         ? "Products"
         : location.pathname === "/inventory"
@@ -28,6 +36,13 @@ function Navbar() {
                         year: "numeric"
                     })}
                 </div>
+
+                <button
+                    className="logout-btn"
+                    onClick={handleLogout}
+                >
+                    Logout
+                </button>
             </div>
         </header>
     );
