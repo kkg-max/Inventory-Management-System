@@ -3,7 +3,11 @@ import "./AddUser.css";
 
 import apiFetch from "../utils/api";
 
+import { useAuth } from "../context/AuthContext";
+
 function AddUser({ onClose, onUserAdded }) {
+    const { user } = useAuth();
+
     const [formData, setFormData] = useState({
         name: "",
         email: "",
@@ -97,7 +101,10 @@ function AddUser({ onClose, onUserAdded }) {
                         onChange={handleChange}
                     >
                         <option value="Staff">Staff</option>
-                        <option value="Admin">Admin</option>
+
+                        {user?.isSuperAdmin && (
+                            <option value="Admin">Admin</option>
+                        )}
                     </select>
 
                     <div className="modal-actions">

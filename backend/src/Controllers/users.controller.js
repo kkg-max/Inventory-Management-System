@@ -89,6 +89,14 @@ const updateUserRole = async (req, res, next) => {
             throw new ApiError(400, "Invalid user role");
         }
 
+        // Only Super Admin can assign Admin role
+        if (role === "Admin" && !req.user.isSuperAdmin) {
+            throw new ApiError(
+                403,
+                "Only Super Admin can assign Admin role"
+            );
+        }
+
         const existingUser = await User.findById(id);
 
         if (!existingUser) {
@@ -100,6 +108,14 @@ const updateUserRole = async (req, res, next) => {
             throw new ApiError(
                 403,
                 "Super Admin role cannot be modified"
+            );
+        }
+
+        // Prevent Admin from changing their own role
+        if (req.user._id.toString() === id) {
+            throw new ApiError(
+                400,
+                "You cannot change your own role"
             );
         }
 
