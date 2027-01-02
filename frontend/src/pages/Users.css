@@ -73,3 +73,29 @@
 .users-table tbody tr:last-child td {
     border-bottom: none;
 }
+
+.users-search {
+    margin: 20px 0;
+}
+
+.users-search input {
+    width: 100%;
+    max-width: 400px;
+    padding: 10px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.users-search input:focus {
+    border-color: #2563eb;
+}
+
+.empty-users {
+    text-align: center;
+    padding: 24px;
+    color: #6b7280;
+    font-size: 14px;
+}
