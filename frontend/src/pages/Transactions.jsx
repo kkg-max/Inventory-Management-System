@@ -61,6 +61,16 @@ function Transactions() {
         });
     }, [transactions, searchTerm, typeFilter]);
 
+    const totalStockIn = transactions
+        .filter((transaction) => transaction.type === "Stock In")
+        .reduce((total, transaction) => total + transaction.quantity, 0);
+
+    const totalStockOut = transactions
+        .filter((transaction) => transaction.type === "Stock Out")
+        .reduce((total, transaction) => total + transaction.quantity, 0);
+
+    const totalTransactions = transactions.length;
+
     useEffect(() => {
         const fetchProducts = async () => {
             try {
@@ -173,6 +183,24 @@ function Transactions() {
     return (
         <div className="transactions-page">
             <h2>Transactions</h2>
+
+            <div className="transaction-summary">
+                <div className="summary-card">
+                    <h3>Total Stock In</h3>
+                    <p>{totalStockIn}</p>
+                </div>
+
+                <div className="summary-card">
+                    <h3>Total Stock Out</h3>
+                    <p>{totalStockOut}</p>
+                </div>
+
+                <div className="summary-card">
+                    <h3>Total Transactions</h3>
+                    <p>{totalTransactions}</p>
+                </div>
+            </div>
+
             <div className="transaction-actions">
                 <button
                     onClick={() => {
