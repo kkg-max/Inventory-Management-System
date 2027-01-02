@@ -16,6 +16,7 @@ function Transactions() {
     const [submitting, setSubmitting] = useState(false);
     const [searchTerm, setSearchTerm] = useState("");
     const [typeFilter, setTypeFilter] = useState("All");
+    const [dateFilter, setDateFilter] = useState("All");
 
     useEffect(() => {
         const fetchTransactions = async () => {
@@ -57,9 +58,33 @@ function Transactions() {
             const matchesType =
                 typeFilter === "All" || transaction.type === typeFilter;
 
-            return matchesSearch && matchesType;
+            const transactionDate = new Date(transaction.createdAt);
+            const now = new Date();
+            const startDate = new Date(now);
+
+            startDate.setHours(0, 0, 0, 0);
+
+            if (dateFilter === "Today") {
+                // Only today's transactions
+            } else if (dateFilter === "Last 7 Days") {
+                startDate.setDate(startDate.getDate() - 6);
+            } else if (dateFilter === "Last 30 Days") {
+                startDate.setDate(startDate.getDate() - 29);
+            } else {
+                startDate.setTime(0);
+            }
+
+            const matchesDate =
+                dateFilter === "All" ||
+                (
+                    !Number.isNaN(transactionDate.getTime()) &&
+                    transactionDate >= startDate &&
+                    transactionDate <= now
+                );
+
+            return matchesSearch && matchesType && matchesDate;
         });
-    }, [transactions, searchTerm, typeFilter]);
+    }, [transactions, searchTerm, typeFilter, dateFilter]);
 
     const totalStockIn = transactions
         .filter((transaction) => transaction.type === "Stock In")
@@ -240,6 +265,16 @@ function Transactions() {
                     <option value="All">All Transactions</option>
                     <option value="Stock In">Stock In</option>
                     <option value="Stock Out">Stock Out</option>
+                </select>
+
+                <select
+                    value={dateFilter}
+                    onChange={(e) => setDateFilter(e.target.value)}
+                >
+                    <option value="All">All Time</option>
+                    <option value="Today">Today</option>
+                    <option value="Last 7 Days">Last 7 Days</option>
+                    <option value="Last 30 Days">Last 30 Days</option>
                 </select>
             </div>
 
