@@ -7,6 +7,12 @@ const transactionSchema = new mongoose.Schema({
         required: true
     },
 
+    performedBy: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "User",
+        required: true
+    },
+
     productId: {
         type: String,
         required: true

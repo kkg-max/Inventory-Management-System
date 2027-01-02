@@ -40,6 +40,7 @@ const stockIn = async (req, res, next) => {
 
                 [transaction] = await Transaction.create([{
                     product: product._id,
+                    performedBy: req.user.id,
                     productId: product.productId,
                     productName: product.name,
                     type: "Stock In",
@@ -112,6 +113,7 @@ const stockOut = async (req, res, next) => {
 
                 [transaction] = await Transaction.create([{
                     product: product._id,
+                    performedBy: req.user.id,
                     productId: product.productId,
                     productName: product.name,
                     type: "Stock Out",
@@ -144,6 +146,7 @@ const stockOut = async (req, res, next) => {
 const getAllTransactions = async (req, res, next) => {
     try {
         const transactions = await Transaction.find()
+            .populate("performedBy", "name email")
             .sort({ createdAt: -1 });
 
         return res.status(200).json({

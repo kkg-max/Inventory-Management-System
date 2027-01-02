@@ -370,6 +370,7 @@ function Transactions() {
                                 <th>Quantity</th>
                                 <th>Previous Stock</th>
                                 <th>New Stock</th>
+                                <th>Performed By</th>
                                 <th>Note</th>
                             </tr>
                         </thead>
@@ -377,7 +378,7 @@ function Transactions() {
                         <tbody>
                             {filteredTransactions.length === 0 ? (
                                 <tr>
-                                    <td colSpan="8" className="empty-transactions">
+                                    <td colSpan="9" className="empty-transactions">
                                         No transactions found.
                                     </td>
                                 </tr>
@@ -397,6 +398,7 @@ function Transactions() {
                                         <td>{transaction.quantity}</td>
                                         <td>{transaction.previousQuantity}</td>
                                         <td>{transaction.newQuantity}</td>
+                                        <td>{transaction.performedBy?.name || "Unknown"}</td>
                                         <td>{transaction.note || "—"}</td>
                                     </tr>
                                 ))
