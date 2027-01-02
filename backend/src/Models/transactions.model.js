@@ -47,7 +47,8 @@ const transactionSchema = new mongoose.Schema({
 
     note: {
         type: String,
-        trim: true
+        trim: true,
+        maxlength: [500, "Note cannot exceed 500 characters"]
     }
 
 }, { timestamps: true });

@@ -9,10 +9,17 @@ const stockIn = async (req, res, next) => {
         const { productId } = req.params;
         const { quantity, note } = req.body;
 
-        if (!Number.isInteger(quantity) || quantity <= 0) {
+        if (!Number.isSafeInteger(quantity) || quantity <= 0) {
             throw new ApiError(
                 400,
-                "Quantity must be a positive integer"
+                "Quantity must be a positive safe integer"
+            );
+        }
+
+        if (note !== undefined && typeof note !== "string") {
+            throw new ApiError(
+                400,
+                "Note must be a string"
             );
         }
 
@@ -75,10 +82,17 @@ const stockOut = async (req, res, next) => {
         const { productId } = req.params;
         const { quantity, note } = req.body;
 
-        if (!Number.isInteger(quantity) || quantity <= 0) {
+        if (!Number.isSafeInteger(quantity) || quantity <= 0) {
             throw new ApiError(
                 400,
-                "Quantity must be a positive integer"
+                "Quantity must be a positive safe integer"
+            );
+        }
+
+        if (note !== undefined && typeof note !== "string") {
+            throw new ApiError(
+                400,
+                "Note must be a string"
             );
         }
 
