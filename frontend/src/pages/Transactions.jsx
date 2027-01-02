@@ -15,6 +15,7 @@ function Transactions() {
     const [note, setNote] = useState("");
     const [submitting, setSubmitting] = useState(false);
     const [searchTerm, setSearchTerm] = useState("");
+    const [typeFilter, setTypeFilter] = useState("All");
 
     useEffect(() => {
         const fetchTransactions = async () => {
@@ -47,12 +48,18 @@ function Transactions() {
     const filteredTransactions = useMemo(() => {
         const search = searchTerm.toLowerCase().trim();
 
-        return transactions.filter((transaction) =>
-            transaction.productId?.toLowerCase().includes(search) ||
-            transaction.productName?.toLowerCase().includes(search) ||
-            transaction.type?.toLowerCase().includes(search)
-        );
-    }, [transactions, searchTerm]);
+        return transactions.filter((transaction) => {
+            const matchesSearch =
+                transaction.productId?.toLowerCase().includes(search) ||
+                transaction.productName?.toLowerCase().includes(search) ||
+                transaction.type?.toLowerCase().includes(search);
+
+            const matchesType =
+                typeFilter === "All" || transaction.type === typeFilter;
+
+            return matchesSearch && matchesType;
+        });
+    }, [transactions, searchTerm, typeFilter]);
 
     useEffect(() => {
         const fetchProducts = async () => {
@@ -82,6 +89,18 @@ function Transactions() {
 
         if (!selectedProduct || !quantity || Number(quantity) <= 0) {
             setError("Please select a product and enter a valid quantity.");
+            return;
+        }
+
+        const product = products.find(
+            (item) => item.productId === selectedProduct
+        );
+
+        if (
+            transactionType === "Stock Out" &&
+            Number(quantity) > product.quantity
+        ) {
+            setError(`Only ${product.quantity} units are available in stock.`);
             return;
         }
 
@@ -176,13 +195,24 @@ function Transactions() {
                 </button>
             </div>
 
-            <div className="transactions-search">
-                <input
-                    type="text"
-                    placeholder="Search by product ID, name or type..."
-                    value={searchTerm}
-                    onChange={(event) => setSearchTerm(event.target.value)}
-                />
+            <div className="transactions-filters">
+                <div className="transactions-search">
+                    <input
+                        type="text"
+                        placeholder="Search by product ID, name or type..."
+                        value={searchTerm}
+                        onChange={(event) => setSearchTerm(event.target.value)}
+                    />
+                </div>
+
+                <select
+                    value={typeFilter}
+                    onChange={(event) => setTypeFilter(event.target.value)}
+                >
+                    <option value="All">All Transactions</option>
+                    <option value="Stock In">Stock In</option>
+                    <option value="Stock Out">Stock Out</option>
+                </select>
             </div>
 
             {showForm && (

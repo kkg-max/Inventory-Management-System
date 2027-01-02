@@ -169,3 +169,35 @@
     color: #6b7280;
     font-size: 14px;
 }
+
+.transactions-filters {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.transactions-filters .transactions-search {
+    flex: 0 1 400px;
+    min-width: 260px;
+    margin: 0;
+}
+
+.transactions-filters .transactions-search input {
+    display: block;
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+}
+
+.transactions-filters select {
+    flex-shrink: 0;
+    min-width: 160px;
+    padding: 10px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 14px;
+    background-color: white;
+    cursor: pointer;
+}
