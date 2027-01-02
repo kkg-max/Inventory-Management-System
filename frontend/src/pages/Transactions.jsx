@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import "./Transactions.css";
 
 import apiFetch from "../utils/api";
@@ -14,6 +14,7 @@ function Transactions() {
     const [quantity, setQuantity] = useState("");
     const [note, setNote] = useState("");
     const [submitting, setSubmitting] = useState(false);
+    const [searchTerm, setSearchTerm] = useState("");
 
     useEffect(() => {
         const fetchTransactions = async () => {
@@ -42,6 +43,16 @@ function Transactions() {
 
         fetchTransactions();
     }, []);
+
+    const filteredTransactions = useMemo(() => {
+        const search = searchTerm.toLowerCase().trim();
+
+        return transactions.filter((transaction) =>
+            transaction.productId?.toLowerCase().includes(search) ||
+            transaction.productName?.toLowerCase().includes(search) ||
+            transaction.type?.toLowerCase().includes(search)
+        );
+    }, [transactions, searchTerm]);
 
     useEffect(() => {
         const fetchProducts = async () => {
@@ -165,6 +176,15 @@ function Transactions() {
                 </button>
             </div>
 
+            <div className="transactions-search">
+                <input
+                    type="text"
+                    placeholder="Search by product ID, name or type..."
+                    value={searchTerm}
+                    onChange={(event) => setSearchTerm(event.target.value)}
+                />
+            </div>
+
             {showForm && (
                 <div className="transaction-form-container">
                     <h3>{transactionType}</h3>
@@ -262,20 +282,32 @@ function Transactions() {
                         </thead>
 
                         <tbody>
-                            {transactions.map((transaction) => (
-                                <tr key={transaction._id}>
-                                    <td>
-                                        {new Date(transaction.createdAt).toLocaleString()}
+                            {filteredTransactions.length === 0 ? (
+                                <tr>
+                                    <td colSpan="8" className="empty-transactions">
+                                        No transactions found.
                                     </td>
-                                    <td>{transaction.productId}</td>
-                                    <td>{transaction.productName}</td>
-                                    <td>{transaction.type}</td>
-                                    <td>{transaction.quantity}</td>
-                                    <td>{transaction.previousQuantity}</td>
-                                    <td>{transaction.newQuantity}</td>
-                                    <td>{transaction.note || "—"}</td>
                                 </tr>
-                            ))}
+                            ) : (
+                                filteredTransactions.map((transaction) => (
+                                    <tr key={transaction._id}>
+                                        <td>
+                                            {new Date(transaction.createdAt).toLocaleString()}
+                                        </td>
+                                        <td>{transaction.productId}</td>
+                                        <td>{transaction.productName}</td>
+                                        <td>
+                                            <span className={`transaction-type ${transaction.type.toLowerCase().replace(" ", "-")}`}>
+                                                {transaction.type}
+                                            </span>
+                                        </td>
+                                        <td>{transaction.quantity}</td>
+                                        <td>{transaction.previousQuantity}</td>
+                                        <td>{transaction.newQuantity}</td>
+                                        <td>{transaction.note || "—"}</td>
+                                    </tr>
+                                ))
+                            )}
                         </tbody>
                     </table>
                 </div>
